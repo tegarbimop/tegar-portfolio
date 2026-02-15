@@ -6,10 +6,21 @@ export default function Contact() {
   const [name, setName] = useState("")
   const [message, setMessage] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log({ name, message })
-  }
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault()
+
+  await fetch("/api/contact", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name, message }),
+  })
+
+  alert("Message sent!")
+  setName("")
+  setMessage("")
+}
 
   return (
     <section id="contact" className="py-20 bg-black text-white">
